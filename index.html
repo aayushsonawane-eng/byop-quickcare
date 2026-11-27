@@ -1795,6 +1795,12 @@ body { background: #eef3fa; }
     }
     ui.my = { rep: rep.id, inc: i.id, dup };
     ui.mine.push(ui.my);
+     supabaseClient.from('incidents').insert([
+  { description: rep.text, type: ui.type }
+]).then(({ error }) => {
+  if (error) console.error('Supabase error:', error);
+  else console.log('Saved to Supabase!');
+});
     ui.desc = ""; ui.photo = ""; ui.photoUrl = "";
   }
 
@@ -2237,4 +2243,9 @@ body { background: #eef3fa; }
 })();
 </script>
 
-</body></html>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+  const supabaseUrl = 'https://ggfkitgicodphcqomirn.supabase.co/rest/v1/';
+  const supabaseKey = 'sb_publishable_bNSJC6JwZ06KVFWfsRpvPg_o8rqYSs6';
+  const supabaseClient = window.supabase.createClient(supabaseUrl, supabaseKey);
+</script></body></html>
