@@ -994,6 +994,131 @@ body { background: #eef3fa; }
 .picker > .inner, .picker > .phead { position: relative; z-index: 2; }
 .picker > .phead { position: absolute; }
 .stage { position: relative; }
+.geo { position: absolute; inset: 0; z-index: 60; display: grid; place-items: center; padding: 20px; background: rgba(5,31,71,.55); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.geo-card { width: min(100%, 380px); background: #fff; border-radius: 22px; padding: 26px 22px 20px; text-align: center; display: grid; gap: 10px; box-shadow: 0 30px 70px -20px rgba(5,31,71,.7); border-top: 4px solid #d71f2f; }
+.geo-card h3 { margin: 6px 0 0; font-size: 1.3rem; color: #08244d; }
+.geo-card p { margin: 0; color: #3d5273; line-height: 1.5; }
+.geo-card small { color: #6b7d99; margin-bottom: 6px; }
+.geo-card .b { width: 100%; min-height: 50px; }
+.geo-pin { width: 56px; height: 56px; margin: 0 auto; border-radius: 16px; background: #fdecee; color: #d71f2f; display: grid; place-items: center; }
+.geo-pin svg { width: 28px; height: 28px; }
+/* Premium polish */
+#picker h2 { font-size: clamp(2.5rem, 5vw, 4rem); line-height: 1.05; text-shadow: 0 8px 40px rgba(0,0,0,.35); }
+#picker .ask { letter-spacing: .02em; font-weight: 500; }
+.kicker { letter-spacing: .22em; }
+.kicker::after { content: ""; display: inline-block; width: 38px; height: 1px; margin-left: 12px; vertical-align: middle; background: linear-gradient(90deg, rgba(255,255,255,.7), transparent); }
+.picker .rc { position: relative; transition: transform .25s cubic-bezier(.2,.7,.2,1), box-shadow .25s ease; }
+.picker .rc:hover { transform: translateY(-6px) !important; }
+.picker .rc .av { box-shadow: 0 10px 22px -10px var(--a, #0a4fa3); }
+.picker .rc .go { display: inline-flex; align-items: center; gap: 6px; }
+.picker .rc .go::after { content: "→"; transition: transform .2s ease; }
+.picker .rc:hover .go::after { transform: translateX(4px); }
+.pulse { border: 1px solid rgba(255,255,255,.24); box-shadow: 0 20px 50px -24px rgba(0,0,0,.6); }
+.scr .cd.fixed { background: linear-gradient(135deg, #fff, #f1f6fd); border: 1px solid #cddcf2; box-shadow: inset 4px 0 0 #d71f2f, var(--shadow-s); cursor: default; }
+.scr .cd.fixed b:first-child { color: #d71f2f; letter-spacing: .06em; text-transform: uppercase; font-size: .78em; }
+.scr .banner { border-radius: 16px; box-shadow: var(--shadow-s); }
+.scr .stats .cd { text-align: center; }
+.scr hr, .scr .lbl { position: relative; }
+.scr .lbl { display: flex; align-items: center; gap: 10px; }
+.scr .lbl::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, #d5e0f0, transparent); }
+:focus-visible { outline: 3px solid rgba(10,79,163,.45); outline-offset: 2px; border-radius: 10px; }
+::selection { background: rgba(10,79,163,.2); }
+.geo-card { background: linear-gradient(180deg, #fff, #f6f9ff); border: 1px solid rgba(255,255,255,.6); }
+.geo-pin { box-shadow: 0 0 0 8px rgba(215,31,47,.08), 0 0 0 16px rgba(215,31,47,.04); }
+@keyframes pinpulse { 0%, 100% { box-shadow: 0 0 0 6px rgba(215,31,47,.12), 0 0 0 14px rgba(215,31,47,.05); } 50% { box-shadow: 0 0 0 10px rgba(215,31,47,.08), 0 0 0 22px rgba(215,31,47,.02); } }
+.geo-pin { animation: pinpulse 2.4s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .geo-pin { animation: none; } }
+/* Slow aurora drift behind the welcome page */
+.picker { background-size: 140% 140%, 140% 140%, 100% 100%; background-position: 0% 0%, 100% 100%, 0 0; animation: aurora 22s ease-in-out infinite alternate; }
+@keyframes aurora { 0% { background-position: 0% 0%, 100% 100%, 0 0; } 100% { background-position: 100% 30%, 0% 70%, 0 0; } }
+/* Wordmark sheen */
+.pname, .brand h1 { background: linear-gradient(100deg, #fff 35%, #a9d0ff 50%, #fff 65%); background-size: 250% 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: sheen 6s ease-in-out infinite; }
+.pname span, .brand h1 span { -webkit-text-fill-color: transparent; }
+@keyframes sheen { 0%, 60% { background-position: 120% 0; } 100% { background-position: -120% 0; } }
+/* Glare that follows the pointer on role cards */
+.picker .rc::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: radial-gradient(180px circle at var(--gx, 50%) var(--gy, 0%), rgba(255,255,255,.55), transparent 60%); opacity: 0; transition: opacity .25s; }
+.picker .rc:hover::after { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .picker, .pname, .brand h1 { animation: none; } }
+/* Reporter home: big SOS and service tiles */
+.sosbig { position: relative; display: grid; place-items: center; width: 184px; height: 184px; margin: 10px auto 12px; border: 0; border-radius: 50%; color: #fff; cursor: pointer; font-family: var(--f-display, inherit); font-weight: 800; font-size: 2.3rem; letter-spacing: .05em; background: radial-gradient(circle at 35% 28%, #ff6270, #d71f2f 55%, #a8121f); box-shadow: 0 22px 44px -14px rgba(184,20,31,.85), inset 0 2px 0 rgba(255,255,255,.35), inset 0 -8px 18px rgba(0,0,0,.18); transition: transform .15s ease; }
+.sosbig span { text-align: center; line-height: 1.1; }
+.sosbig small { display: block; margin-top: 6px; font-size: .6rem; font-weight: 600; letter-spacing: .08em; opacity: .92; }
+.sosbig:active { transform: scale(.96); }
+.sosbig::before, .sosbig::after { content: ""; position: absolute; inset: -10px; border-radius: 50%; border: 2px solid rgba(215,31,47,.35); animation: sosring 2.6s ease-out infinite; pointer-events: none; }
+.sosbig::after { animation-delay: 1.3s; }
+@keyframes sosring { from { transform: scale(.92); opacity: .9; } to { transform: scale(1.28); opacity: 0; } }
+.sosnote { margin: 0 auto 6px; text-align: center; max-width: 34ch; font-size: .82rem; color: #5d6b7e; line-height: 1.45; }
+.tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.tile { display: grid; justify-items: center; gap: 4px; padding: 14px 6px 12px; border: 1px solid var(--line); border-radius: 18px; background: #fff; box-shadow: var(--shadow-s); cursor: pointer; font: inherit; color: var(--ink); transition: transform .15s ease, box-shadow .2s ease; }
+.tile:active { transform: scale(.97); }
+.tile svg { width: 30px; height: 30px; padding: 10px; box-sizing: content-box; border-radius: 14px; }
+.tile.blue svg { background: #e8f0fb; color: #0a4fa3; } .tile.red svg { background: #fdecee; color: #d71f2f; } .tile.sky svg { background: #e3f1fd; color: #0f7fd6; }
+.tile b { font-size: .92rem; } .tile small { color: #5d6b7e; font-weight: 600; }
+@media (prefers-reduced-motion: reduce) { .sosbig::before, .sosbig::after { animation: none; } }
+@keyframes alertflash { 0%, 100% { box-shadow: 0 0 0 0 rgba(215,31,47,.0), var(--shadow-s); } 50% { box-shadow: 0 0 0 5px rgba(215,31,47,.22), var(--shadow-s); } }
+.alertflash { animation: alertflash 1.3s ease-in-out infinite; }
+.b.sm { min-height: 40px; padding: 6px 14px; font-size: .85rem; width: auto; }
+@media (prefers-reduced-motion: reduce) { .alertflash { animation: none; } }
+/* Strict red / blue / white: brighter ambulance blue, no amber, no near-black navy */
+:root { --navy: #0a4fa3; --ink: #0a2a5c; --teal-dk: #0a4fa3; --gold: #7fb4f5; --gold-lt: #d6e8ff; --med: #1368d6; }
+.picker { background: radial-gradient(800px 480px at 92% -10%, rgba(215,31,47,.45), transparent 60%), radial-gradient(900px 600px at 0% 110%, rgba(255,255,255,.22), transparent 60%), linear-gradient(165deg, #0a4fa3, #1368d6 60%, #2b84f0); }
+.top { background: linear-gradient(180deg, #0f5ac0, #0a4fa3); }
+.top::after { background: linear-gradient(90deg, #d71f2f 0 34%, #ffffff 34% 66%, #0a4fa3 66% 100%); }
+.splash, .call { background: radial-gradient(700px 480px at 100% 0%, rgba(215,31,47,.45), transparent 60%), linear-gradient(160deg, #0a4fa3, #1368d6 60%, #2b84f0); }
+.pl.high { background: #fdecee; color: #a8121f; }
+.scr .cd.sev.high { --sev: #f05a68; }
+.scr .cd.sev.closed { --sev: #0a4fa3; }
+.pl.ok { background: #0a4fa3; }
+.rc:nth-child(3) { --a: #0a4fa3; }
+.stage { background: linear-gradient(180deg, color-mix(in srgb, var(--c) 6%, #ffffff), #f5f9ff); }
+/* Welcome page: red and white */
+.picker { background: radial-gradient(800px 480px at 90% -10%, rgba(255,255,255,.28), transparent 60%), radial-gradient(900px 600px at 0% 110%, rgba(120,6,18,.55), transparent 60%), linear-gradient(165deg, #e8303f, #d71f2f 50%, #b8141f); }
+.phead { border-bottom: 1px solid rgba(255,255,255,.3); }
+.pmark { background: #fff; color: #d71f2f; box-shadow: none; }
+.pmark .plus { fill: #fff; }
+.pname span, #picker h2 span { color: #ffe3e6; -webkit-text-fill-color: #ffe3e6; background: none; }
+.kicker b { background: #fff; color: #d71f2f; }
+.p112 { background: rgba(255,255,255,.16); border-color: rgba(255,255,255,.5); }
+.p112 b { background: #fff; color: #d71f2f; }
+.picker .rc, .picker .rc.light { border: 0; box-shadow: 0 20px 40px -20px rgba(90,0,10,.7); }
+.picker .rc:hover, .picker .rc.light:hover { box-shadow: 0 0 0 2px #fff, 0 30px 48px -22px rgba(90,0,10,.8); }
+.rc:nth-child(1) { --a: #d71f2f; } .rc:nth-child(2) { --a: #d71f2f; } .rc:nth-child(3) { --a: #d71f2f; }
+.pulse { background: rgba(255,255,255,.16); border-color: rgba(255,255,255,.4); box-shadow: 0 20px 50px -24px rgba(90,0,10,.7); }
+.pulse .live { color: #fff; } .pulse .live i { background: #fff; }
+/* Welcome page: lighter red */
+.picker { background: radial-gradient(800px 480px at 90% -10%, rgba(255,255,255,.4), transparent 60%), radial-gradient(900px 600px at 0% 110%, rgba(214,40,58,.45), transparent 60%), linear-gradient(165deg, #fb8f99, #f26573 50%, #e8475a); }
+#picker h2, .kicker, #picker .ask, .pname { text-shadow: 0 2px 14px rgba(150,10,28,.35); }
+.picker .rc, .picker .rc.light { box-shadow: 0 20px 40px -22px rgba(170,20,40,.55); }
+.pulse, .p112 { background: rgba(255,255,255,.26); }
+/* Welcome page: clear light red (not pink) */
+.picker { background: radial-gradient(800px 480px at 90% -10%, rgba(255,255,255,.12), transparent 60%), radial-gradient(900px 600px at 0% 110%, rgba(190,20,35,.4), transparent 60%), linear-gradient(165deg, #f04a56, #e8343f 50%, #dc2634); }
+#picker h2 span, .pname span { color: #fff; -webkit-text-fill-color: #fff; }
+.pulse, .p112 { background: rgba(255,255,255,.2); }
+/* Welcome page: blue */
+.picker { background: radial-gradient(800px 480px at 90% -10%, rgba(255,255,255,.2), transparent 60%), radial-gradient(900px 600px at 0% 110%, rgba(8,58,130,.45), transparent 60%), linear-gradient(165deg, #2b84f0, #1368d6 50%, #0a4fa3); }
+.pmark { color: #0a4fa3; } .kicker b { color: #0a4fa3; } .p112 b { color: #0a4fa3; }
+.rc:nth-child(1) { --a: #d71f2f; } .rc:nth-child(2) { --a: #0a4fa3; } .rc:nth-child(3) { --a: #0a4fa3; }
+.picker .rc, .picker .rc.light { box-shadow: 0 20px 40px -22px rgba(5,40,100,.6); }
+#picker h2, .kicker, #picker .ask, .pname { text-shadow: 0 2px 14px rgba(5,40,100,.3); }
+/* Welcome page: dark blue */
+.picker { background: radial-gradient(800px 480px at 90% -10%, rgba(215,31,47,.22), transparent 60%), radial-gradient(900px 600px at 0% 110%, rgba(19,104,214,.35), transparent 60%), linear-gradient(165deg, #0b4296, #08306b 55%, #051f47); }
+.picker .rc, .picker .rc.light { box-shadow: 0 24px 44px -22px rgba(0,0,0,.65); }
+#picker h2, .kicker, #picker .ask, .pname { text-shadow: none; }
+/* Logo: red tile, white shield, red cross */
+.pmark, .mark, .splash .lg { background: #d71f2f; color: #fff; box-shadow: 0 6px 16px -6px rgba(215,31,47,.8), inset 0 0 0 1px rgba(255,255,255,.35); }
+.pmark .plus, .mark .plus, .splash .lg .plus { fill: #d71f2f; }
+/* Stable: nothing replays or flickers when you tap. Only the background dots and the SOS rings move. */
+.fp .scr .bd > *, .fp .scr .bd > *:nth-child(n) { animation: none !important; }
+.picker { animation: none !important; background-size: auto !important; }
+.pname, .brand h1 { background: none !important; -webkit-text-fill-color: #fff !important; animation: none !important; }
+.pname span, .brand h1 span { -webkit-text-fill-color: #cfe4ff !important; }
+.alertflash, .geo-pin { animation: none !important; }
+.scr .b::after { display: none !important; }
+.cd, .b, .ch, .tile, .rc { transition: none !important; }
+.cards { justify-content: center; grid-template-columns: repeat(3, 224px); }
+@media (max-width: 1000px) { .cards { grid-template-columns: repeat(2, 224px); } }
+@media (max-width: 640px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } .cards .rc:last-child:nth-child(odd) { grid-column: 1 / -1; } }
+@media (max-width: 360px) { .cards { grid-template-columns: minmax(0, 1fr); } }
 </style>
 
 <div class="app">
@@ -1239,11 +1364,10 @@ body { background: #eef3fa; }
     r: { key: "r", name: "Reporter", c: "var(--red)", pages: [1, 3, 4, 5, 6, 7] },
     v: { key: "v", name: "Volunteer", c: "var(--blue)", pages: [3, 8, 9, 10, 11, 18] },
     a: { key: "a", name: "Administrator", c: "var(--navy)", pages: [3, 12, 13, 14, 15, 16, 17] },
-    d: { key: "d", name: "Doctor", c: "var(--med)", pages: [3, 19, 20, 21, 22] },
   };
   const INFO = {
     1: "Welcome", 3: "Log in", 4: "Home", 5: "Report", 6: "Confirmation", 7: "Track report",
-    8: "Your details", 9: "Nearby alerts", 10: "Incident", 11: "Update status", 18: "My responses",
+    8: "Your details", 23: "Emergency contacts", 9: "Nearby alerts", 10: "Incident", 11: "Update status", 18: "My responses",
     12: "Dashboard", 13: "AI grouping", 14: "Priority", 15: "Resources", 16: "Assign", 17: "Monitor & close",
     19: "Incoming patients", 20: "Patient & triage", 21: "Treatment", 22: "Handover",
   };
@@ -1450,7 +1574,7 @@ body { background: #eef3fa; }
     name: "", user: "", pass: "", register: false, err: "", reporter: "",
     type: "Accident", desc: "", where: "Main Street", whereEdit: false, photo: "", photoUrl: "", my: null, mine: [],
     // Volunteer (the person using the Volunteer flow)
-    volName: "Volunteer A", volSpot: "Central Station", loc: true, volAvail: true, skills: ["First aid"], declined: [], selV: null,
+    volName: "Volunteer A", volSpot: "Central Station", loc: true, geo: null, geoAsked: {}, contacts: [], needs: [], cName: "", cPhone: "", trip: null, shake: false, volAvail: true, skills: ["First aid"], declined: [], selV: null,
     // Doctor
     docName: "Dr. Mehta", selD: null,
     // Administrator
@@ -1559,7 +1683,7 @@ body { background: #eef3fa; }
         h(ui.register ? "Create account" : "Welcome back", ui.register ? "It takes a few seconds" : "Log in to continue") +
         cd(`<small>Role: <b style="display:inline">${role.name}</b> · <u>Change</u></small>`, "pick") +
         (ui.register ? inp("name", "Your name") : "") +
-        inp("user", "Phone or email") + inp("pass", "Password (at least 4 characters)", "password") + err() +
+        inp("user", "Phone or email") + inp("pass", "Password (8+ characters, a letter and a number)", "password") + err() +
         (ui.register ? "" : `<span class="lnk" data-a="forgot">Forgot password?</span>`),
         b(ui.register ? "Create account" : "Log in", "red", "login") +
         b(ui.register ? "I already have an account" : "Create account", "out", "reg"));
@@ -1568,16 +1692,26 @@ body { background: #eef3fa; }
         return scr(
           h(`Hi ${esc(ui.reporter.split(" ")[0]) || "there"}`, "Here when help matters most") +
           (mine ? `<div class="banner" data-a="go:7"><b>Your report ${ui.my.rep}</b> · ${TITLE[mine.type]} · ${status(mine)} ›</div>` : "") +
+          `<button class="sosbig" data-a="sosalert" aria-label="Send SOS alert to 112"><span>SOS<small>Press to alert 112</small></span></button>` +
+          `<p class="sosnote">Your location and details go to the 112 control room.</p>` +
           b("Report an emergency", "red", "newreport", "").replace('class="b red"', 'class="b red huge"') +
-          `<span class="lbl">Emergency helplines</span><div class="stats">${[["Ambulance", "108"], ["Police", "100"], ["Fire", "101"]].map(([n, num]) => cd(`<b>${num}</b><small>${n}</small>`, `dial:${n}:${num}`)).join("")}</div>` +
+          `<span class="lbl">Get help from</span><div class="tiles">${[["Police", "100", '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>', "blue"], ["Fire", "101", '<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>', "red"], ["Ambulance", "108", '<rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/>', "sky"]].map(([n, num, p, c]) => `<button class="tile ${c}" data-a="dial:${n}:${num}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg><b>${n}</b><small>${num}</small></button>`).join("")}</div>` +
+          `<span class="lbl">More helplines</span><div class="row">${[["Women", "1091"], ["Child", "1098"], ["Elderly", "14567"], ["Railway", "139"]].map(([n, num]) => `<span class="ch" data-a="dial:${n}:${num}">${n} · ${num}</span>`).join("")}</div>` +
+          cd(`<b>Ask nearby volunteers</b><small>Alert trained volunteers close to you, without calling 112</small>`, "shout") +
+          tripCard() +
+          
+          `<span class="lbl">Alerts near you</span>` +
+          cd("<b>Heavy rain advisory</b><small>Park Road area. Avoid low-lying roads tonight.</small>", "", "note") +
+          cd("<b>Traffic diversion</b><small>Main Street junction is partly blocked. Allow extra time.</small>", "", "note") +
           cd(`<b>Share my live location</b><small>Send where you are to a trusted contact</small>`, "sharelive") +
-          cd(`<b>First aid basics</b><small>${ui.faOpen ? "CPR: push hard and fast in the centre of the chest, about twice a second. Bleeding: press firmly with a clean cloth. Burns: cool under running water for 10 minutes. Tap to close." : "CPR, bleeding, burns. Tap to read."}</small>`, "fa"),
+          cd(`<b>First aid basics</b><small><b style="display:inline">CPR:</b> push hard and fast in the centre of the chest, about twice a second.<br><b style="display:inline">Bleeding:</b> press firmly with a clean cloth.<br><b style="display:inline">Burns:</b> cool under running water for 10 minutes.</small>`, "", "fixed"),
           b("Track my report", "dark", "go:7") + b("Call 112", "out", "call"));
       }
       case 5: return scr(
         h("Report an emergency", "What happened?") +
         `<div class="row">${Object.keys(TITLE).map((t) => `<span class="ch ${ui.type === t ? "sel" : ""}" data-a="type:${t}">${t}</span>`).join("")}</div>` +
-        area("desc", "Describe what happened (who is hurt, what you see)") + map([[150, 68]], `Detected by GPS · ${esc(ui.where) || "Main Street"}`) +
+        area("desc", "Describe what happened (who is hurt, what you see)") + map([[150, 68]], `${ui.geo && ui.geo.state === "on" ? "Live location" : "Location"} · ${esc(ui.where) || "Main Street"}`) +
+        cd(`<small>Live location: <b style="display:inline">${geoText()}</b>${ui.geo && ui.geo.state === "on" ? "" : " · tap to share"}</small>`, ui.geo && ui.geo.state === "on" ? "" : "askgeo") +
         (ui.whereEdit
           ? `<div class="inrow">${inp("where", "Street or landmark")}<button class="b dark sm" data-a="wheredone">Done</button></div><div class="row">${["Main Street", "Park Road", ...Object.keys(SPOTS)].map((s) => `<span class="ch" data-a="setwhere:${s}">${s}</span>`).join("")}</div>`
           : `<span class="lnk" data-a="whereedit">Change location</span>`) +
@@ -1620,18 +1754,28 @@ body { background: #eef3fa; }
           b("Report another emergency", "out", "newreport") + b("Finish", "dark", "finish"));
       }
       // ----- Volunteer -----
+      case 23: return scr(
+        h("Your safety profile", "Used when you press SOS") +
+        `<span class="lbl">Emergency contacts</span>` +
+        (ui.contacts.length ? ui.contacts.map((c, k) => cd(`<div class="meta"><div><b>${esc(c.name)}</b><small>${esc(c.phone)}</small></div><button class="b out sm" data-a="delc:${k}">Remove</button></div>`)).join("") : cd("<small>No contacts yet. Add people who should be alerted, with your location, when you press SOS.</small>", "", "mine")) +
+        inp("cName", "Contact name") + inp("cPhone", "Phone number", "tel") + err() +
+        b("Add contact", "out", "addc") +
+        cd(`<div class="meta"><div><b>Shake to send SOS</b><small>Shake your phone hard three times to start the SOS countdown. You can still cancel.</small></div><span class="pl ${ui.shake ? "ok" : "low"}">${ui.shake ? "On" : "Off"}</span></div>`, "shake"),
+        b("Continue", "red", "next"));
       case 8: return scr(
         h("Your details", `Signed in as ${esc(ui.volName)}`) +
-        cd(`<small>Location access: <b style="display:inline">${ui.loc ? "On" : "Off"}</b> · tap to change</small>`, "loc") +
-        (ui.loc ? `<span class="lbl">My current location</span><div class="row">${Object.keys(SPOTS).map((s) => `<span class="ch ${ui.volSpot === s ? "sel" : ""}" data-a="spot:${s}">${s}</span>`).join("")}</div>` : cd("<small>Turn location access on to share where you are.</small>", "", "mine")) +
+        cd(`<small>Location access: <b style="display:inline">${ui.loc ? "On" : "Off"}</b> · ${geoText()} · tap to change</small>`, "loc") +
+        
         `<span class="lbl">Skills</span><div class="row">${["First aid", "Driving", "Firefighting", "Swimming"].map((k) => `<span class="ch ${ui.skills.includes(k) ? "on" : ""}" data-a="skill:${k}">${k}</span>`).join("")}</div>` +
         cd(`<small>Availability: <b style="display:inline">${ui.volAvail ? "Available now" : "Not available"}</b> · tap to change</small>`, "avail") + err(),
         b("Save", "dark", "saveprofile") + volTabs(8));
       case 9: {
         const list = alertList();
         return scr(
-          h("Nearby alerts", ui.volAvail ? `Nearest first · you are near ${esc(ui.volSpot)}` : "You're marked as not available. Change it in Profile.") +
-          (!ui.loc ? cd("<small>Location is off, so distances may be wrong.</small>", "loc", "mine") : cd(`<small>Your location: <b style="display:inline">${esc(ui.volSpot)}</b> · tap to change</small>`, "go:8")) +
+          cd(`<div class="meta"><div><b>${ui.volAvail ? "You are Online" : "You are Offline"}</b><small>${ui.volAvail ? "You get a sound and visual alert when someone nearby needs help." : "Go online to receive alerts."}</small></div><span class="pl ${ui.volAvail ? "ok" : "low"}">${ui.volAvail ? "Online" : "Offline"}</span></div>`, "avail") +
+          (() => { const u = ui.volAvail ? alertList().find((i) => !i.vol) : null; return u ? cd(`<b>Emergency nearby</b><small>${TITLE[u.type]} · ${kmOf(u)} km · ${esc(u.where)}. Tap to respond.</small>`, `selV:${u.id}`, "mine alertflash") : ""; })() +
+          h("Nearby alerts", ui.volAvail ? "Nearest first" : "You're marked as not available. Change it in Profile.") +
+          (!ui.loc ? cd("<small>Location is off, so distances may be wrong.</small>", "loc", "mine") : "") +
           (list.length ? list.map((i) => incCard(i, `selV:${i.id}`,
             i.vol === ui.volName ? '<span class="tag">Assigned to you</span>' : i.vol ? `<span class="tag red">Taken by ${esc(i.vol)}</span>` : "")).join("")
             : cd("<small>No emergencies near you right now.</small>")),
@@ -1794,8 +1938,7 @@ body { background: #eef3fa; }
       ui.incidents.push(i);
     }
     ui.my = { rep: rep.id, inc: i.id, dup };
-    ui.mine.push(ui.my);
-     supabaseClient.from('incidents').insert([
+    ui.mine.push(ui.my);supabaseClient.from('incidents').insert([
   { description: rep.text, type: ui.type }
 ]).then(({ error }) => {
   if (error) console.error('Supabase error:', error);
@@ -1838,8 +1981,107 @@ body { background: #eef3fa; }
   function renderHome() {
     document.getElementById("doneMsg").hidden = true;
     const act = open().length, free = vols().filter((v) => v.free).length;
-    document.getElementById("pulse").innerHTML = `<span class="live"><i></i>Live</span><span><b>${act}</b> active emergenc${act === 1 ? "y" : "ies"}</span><span><b>${free}</b> volunteer${free === 1 ? "" : "s"} free</span><span><b>1</b> doctor on duty</span>`;
+    document.getElementById("pulse").innerHTML = `<span class="live"><i></i>Live</span><span><b>${act}</b> active emergenc${act === 1 ? "y" : "ies"}</span><span><b>${free}</b> volunteer${free === 1 ? "" : "s"} free</span>`;
     Object.values(cardEls).forEach((el) => { el.classList.remove("next"); el.querySelector(".badge")?.remove(); });
+  }
+
+  // Safe trip: check in before the timer ends or an SOS goes out by itself.
+  function tripCard() {
+    return ui.trip && ui.trip.active
+      ? cd(`<b>Safe trip is on</b><small>Check in before the timer ends or an SOS goes out automatically.</small><b data-tripleft style="font-size:1.7em">--:--</b><div class="row"><button class="b dark sm" data-a="tripend">I'm safe</button><button class="b red sm" data-a="sosalert">Need help</button></div>`, "", "note")
+      : cd(`<b>Start a safe trip</b><small>If you don't check in on time, an SOS goes out.</small><div class="row">${[5, 15, 30].map((m) => `<span class="ch" data-a="tripstart:${m}">${m} min</span>`).join("")}</div>`);
+  }
+  setInterval(() => {
+    const t = ui.trip;
+    if (!t || !t.active) return;
+    const left = Math.max(0, Math.round((t.end - Date.now()) / 1000));
+    document.querySelectorAll("[data-tripleft]").forEach((el) => { el.textContent = `${String(Math.floor(left / 60)).padStart(2, "0")}:${String(left % 60).padStart(2, "0")}`; });
+    if (left <= 0) { t.active = false; if (role && !flow.hidden) { sosAlert(); renderAll(false); } }
+  }, 1000);
+  // Shake to SOS: three hard shakes in quick succession.
+  let lastShake = 0, shakes = 0;
+  addEventListener("devicemotion", (e) => {
+    if (!ui.shake || !role || flow.hidden) return;
+    const a = e.accelerationIncludingGravity;
+    if (!a) return;
+    const m = Math.sqrt((a.x || 0) ** 2 + (a.y || 0) ** 2 + (a.z || 0) ** 2), now = Date.now();
+    if (m > 28) {
+      shakes = now - lastShake < 1200 ? shakes + 1 : 1; lastShake = now;
+      if (shakes >= 3 && !stage.querySelector(".call")) { shakes = 0; sosAlert(); }
+    }
+  });
+
+  // Volunteer alert sound and vibration (needs a recent tap, which opening the page always is).
+  function beep() {
+    try {
+      const C = window.AudioContext || window.webkitAudioContext, c = new C(), o = c.createOscillator(), g = c.createGain();
+      o.connect(g); g.connect(c.destination); o.type = "sine"; o.frequency.value = 880;
+      g.gain.setValueAtTime(.0001, c.currentTime); g.gain.exponentialRampToValueAtTime(.2, c.currentTime + .02); g.gain.exponentialRampToValueAtTime(.0001, c.currentTime + .5);
+      o.start(); o.stop(c.currentTime + .55); setTimeout(() => c.close(), 900);
+    } catch (e) {}
+    try { navigator.vibrate && navigator.vibrate([200, 100, 200]); } catch (e) {}
+  }
+
+  // SOS: a 5-second countdown (so a stray tap can be cancelled), then the alert goes out as a new incident.
+  function sosAlert() {
+    closeOverlays();
+    const el = document.createElement("div");
+    el.className = "call";
+    let n = 5;
+    el.innerHTML = `<div class="ring">${n}</div><h3>Sending SOS to 112</h3><p class="sosmsg" style="max-width:34ch">Your location and details go to the control room.</p><button>Cancel</button>`;
+    const ring = el.querySelector(".ring"), msg = el.querySelector(".sosmsg"), btn = el.querySelector("button");
+    btn.onclick = closeOverlays;
+    callTimer = setInterval(() => {
+      n--;
+      if (n > 0) { ring.textContent = n; return; }
+      clearInterval(callTimer);
+      ui.type = "Other"; ui.desc = "SOS alert: person needs urgent help"; submitReport();
+      ring.textContent = "✓"; el.querySelector("h3").textContent = "SOS sent";
+      msg.textContent = `Alert sent to the control room${ui.contacts.length ? ` and ${ui.contacts.length} emergency contact${ui.contacts.length > 1 ? "s" : ""}` : ""} with your location (${ui.geo && ui.geo.state === "on" ? "live" : ui.where}). Help is being arranged.`;
+      btn.textContent = "Track my report"; btn.onclick = () => { closeOverlays(); goScreen(7); };
+      renderAll(false);
+    }, 1000);
+    stage.appendChild(el);
+    btn.focus();
+  }
+
+  // ---------- Live location: asked as soon as a Reporter or Volunteer opens their role ----------
+  let geoWatch = null;
+  function geoText() {
+    const g = ui.geo;
+    if (!g || g.state === "off") return "Not shared";
+    if (g.state === "wait") return "Finding you…";
+    if (g.state === "on") return `Live · ${g.lat.toFixed(4)}, ${g.lng.toFixed(4)} (within ${Math.round(g.acc)} m)`;
+    return g.state === "denied" ? "Blocked in your browser settings" : "Not available on this device";
+  }
+  function refreshGeo() { if (!flow.hidden && pages.length) renderAll(false); }
+  function requestGeo() {
+    if (!navigator.geolocation) { ui.geo = { state: "na" }; return; }
+    ui.geo = { state: "wait" };
+    try {
+      if (geoWatch != null) navigator.geolocation.clearWatch(geoWatch);
+      geoWatch = navigator.geolocation.watchPosition(
+        (p) => { const was = ui.geo && ui.geo.state; ui.geo = { state: "on", lat: p.coords.latitude, lng: p.coords.longitude, acc: p.coords.accuracy }; ui.loc = true; if (was !== "on") refreshGeo(); },
+        (e) => { ui.geo = { state: e.code === 1 ? "denied" : "na" }; refreshGeo(); },
+        { enableHighAccuracy: true, maximumAge: 5000, timeout: 20000 });
+    } catch (e) { ui.geo = { state: "na" }; }
+  }
+  function askGeo(key) {
+    if (ui.geoAsked[key]) return;
+    ui.geoAsked[key] = true;
+    const why = key === "r" ? "Share your live location so responders can find you fast when you report an emergency." : "Share your live location so the coordinator can send you the nearest emergencies.";
+    const el = document.createElement("div");
+    el.className = "geo";
+    el.innerHTML = `<div class="geo-card" role="dialog" aria-modal="true" aria-labelledby="geoT"><div class="geo-pin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></div><h3 id="geoT">Allow live location?</h3><p>${why}</p><small>Used only while you use QuickCare. You can turn it off any time.</small><button class="b red" data-g="y">Allow live location</button><button class="b out" data-g="n">Not now</button></div>`;
+    el.onclick = (e) => {
+      const g = e.target.closest("[data-g]");
+      if (!g) return;
+      el.remove();
+      if (g.dataset.g === "y") requestGeo(); else { ui.geo = { state: "off" }; if (key === "v") ui.loc = false; }
+      renderAll(false);
+    };
+    stage.appendChild(el);
+    const first = el.querySelector("button"); if (first) first.focus();
   }
 
   function enter(key, startPage) {
@@ -1874,6 +2116,7 @@ body { background: #eef3fa; }
     cur = Math.max(0, role.pages.indexOf(startPage));
     renderAll(false);
     requestAnimationFrame(() => requestAnimationFrame(layout));
+    if (key === "r" || key === "v") askGeo(key);
   }
 
   // One page at a time, full screen. The page you leave turns away to the left,
@@ -1891,7 +2134,9 @@ body { background: #eef3fa; }
   }
 
   function renderAll(doLayout = true) {
+    const keepScroll = pages[cur] ? pages[cur].scrollTop : 0;
     pages.forEach((el, i) => (el.querySelector(".scr").innerHTML = tpl(role.pages[i])));
+    if (pages[cur]) pages[cur].scrollTop = keepScroll;
     document.getElementById("eyebrow").textContent = `${role.name} · ${cur + 1} of ${role.pages.length}`;
     document.querySelectorAll("#steps li").forEach((li, i) => { li.className = i < cur ? "done" : i === cur ? "cur" : ""; });
     document.querySelector("#steps li.cur")?.scrollIntoView({ block: "nearest", inline: "center" });
@@ -1905,6 +2150,7 @@ body { background: #eef3fa; }
     cur = Math.max(0, Math.min(role.pages.length - 1, i));
     renderAll();
     pages[cur].scrollTop = 0;
+    if (role.pages[cur] === 9 && ui.volAvail && alertList().some((i) => !i.vol)) beep();
   }
   function goScreen(n) { const i = role.pages.indexOf(n); if (i >= 0) go(i); }
 
@@ -1915,7 +2161,7 @@ body { background: #eef3fa; }
     toastTimer = setTimeout(() => t.classList.remove("on"), 2400);
   }
 
-  function closeOverlays() { stage.querySelectorAll(".done-card, .call").forEach((n) => n.remove()); clearInterval(callTimer); }
+  function closeOverlays() { stage.querySelectorAll(".done-card, .call, .geo").forEach((n) => n.remove()); clearInterval(callTimer); }
 
   let callTimer;
   function call112() {
@@ -1949,11 +2195,13 @@ body { background: #eef3fa; }
       case "login": {
         if (ui.register && !ui.name.trim()) { ui.err = "Enter your name."; return renderAll(); }
         if (!ui.user.trim()) { ui.err = "Enter your phone number or email."; return renderAll(); }
-        if (ui.pass.length < 4) { ui.err = "Your password needs at least 4 characters."; return renderAll(); }
+        if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(ui.user.trim()) && ui.user.replace(/\D/g, "").length < 10) { ui.err = "Enter a valid email or a 10-digit phone number."; return renderAll(); }
+        if (ui.pass.length < 8 || !/[a-zA-Z]/.test(ui.pass) || !/[0-9]/.test(ui.pass)) { ui.err = "Password needs at least 8 characters, with a letter and a number."; return renderAll(); }
         ui.err = "";
         ui.logged[role.key] = true;
         const handle = ui.user.trim().split("@")[0];
         const who = ui.name.trim() || handle.charAt(0).toUpperCase() + handle.slice(1);
+        ui.pass = ""; // the password is never kept in memory after sign-in
         if (role.key === "r") ui.reporter = who;
         if (role.key === "d") {
           const old = ui.docName;
@@ -1981,9 +2229,24 @@ body { background: #eef3fa; }
       case "call": return call112();
       case "dial": return toast(`Demo: calling ${arg} ${arg2}. Your location is shared with the call.`);
       case "sharelive": return toast("Demo: live location link sent to your trusted contact.");
-      case "fa": ui.faOpen = !ui.faOpen; return renderAll();
+      case "askgeo": requestGeo(); return renderAll();
+      case "sosalert": return sosAlert();
+      case "shout": ui.type = "Other"; ui.desc = "Shout: person asked nearby volunteers for help"; submitReport(); renderAll(false); return toast("Nearby volunteers alerted. Follow it under Track my report.");
+      case "tripstart": ui.trip = { active: true, end: Date.now() + (+arg) * 60000 }; renderAll(false); return toast("Safe trip started. Check in before the timer ends.");
+      case "tripend": if (ui.trip) ui.trip.active = false; renderAll(false); return toast("Glad you're safe. Trip ended.");
+      case "shake":
+        ui.shake = !ui.shake;
+        try { if (ui.shake && typeof DeviceMotionEvent !== "undefined" && typeof DeviceMotionEvent.requestPermission === "function") DeviceMotionEvent.requestPermission().catch(() => {}); } catch (e) {}
+        return renderAll(false);
+      case "addc": {
+        const n = ui.cName.trim(), p = ui.cPhone.trim();
+        if (!n || p.replace(/\D/g, "").length < 10) { ui.err = "Enter a name and a 10-digit phone number."; return renderAll(); }
+        ui.err = ""; ui.contacts.push({ name: n, phone: p }); ui.cName = ""; ui.cPhone = ""; return renderAll();
+      }
+      case "delc": ui.contacts.splice(+arg, 1); return renderAll();
+      case "need": ui.needs = ui.needs.includes(arg) ? ui.needs.filter((x) => x !== arg) : [...ui.needs, arg]; return renderAll();
       // Volunteer
-      case "loc": ui.loc = !ui.loc; return renderAll();
+      case "loc": ui.loc = !ui.loc; if (ui.loc && !(ui.geo && ui.geo.state === "on")) requestGeo(); return renderAll();
       case "spot": ui.volSpot = arg; renderAll(); return toast(`Location updated to ${arg}. Distances recalculated.`);
       case "avail": ui.volAvail = !ui.volAvail; return renderAll();
       case "skill": ui.skills = ui.skills.includes(arg) ? ui.skills.filter((x) => x !== arg) : [...ui.skills, arg]; return renderAll();
@@ -2088,7 +2351,7 @@ body { background: #eef3fa; }
     if (e.key !== "Enter" || e.target.tagName !== "INPUT") return;
     e.preventDefault();
     const k = e.target.dataset.bind;
-    act(k === "where" ? "wheredone" : ["user", "pass", "name"].includes(k) ? "login" : k === "A.closeNote" ? "close" : "noop");
+    act(k === "where" ? "wheredone" : k === "cName" || k === "cPhone" ? "addc" : ["user", "pass", "name"].includes(k) ? "login" : k === "A.closeNote" ? "close" : "noop");
   });
 
   // ---------- Living background: drifting particles that part around your finger or cursor and lean with the phone's tilt ----------
@@ -2100,7 +2363,7 @@ body { background: #eef3fa; }
     host.insertBefore(cv, host.firstChild);
     const cx = cv.getContext("2d");
     let W = 0, H = 0, dpr = 1, dots = [];
-    const pal = dark ? ["255,255,255", "169,208,255", "255,107,120"] : ["10,79,163", "90,165,245", "215,31,47"];
+    const pal = dark ? ["255,255,255", "255,205,212", "255,160,170"] : ["10,79,163", "90,165,245", "215,31,47"];
     const alpha = dark ? 0.85 : 0.42;
     const ripples = [];
     cv.ripple = (x, y) => ripples.push({ x, y, t: 0 });
@@ -2178,10 +2441,23 @@ body { background: #eef3fa; }
     } else addEventListener("deviceorientation", onTilt);
   } catch (e) {}
 
+  // Premium feel: a light haptic tick on taps (phones that support it) and a glare that follows the pointer on role cards.
+  addEventListener("pointerdown", (e) => {
+    if (e.pointerType === "mouse" || !navigator.vibrate) return;
+    if (e.target.closest(".b, .ch, .cd.clk, .rc, .navbtn, .tabs span, .pillbtn")) { try { navigator.vibrate(8); } catch (_) {} }
+  }, { passive: true });
+  addEventListener("pointermove", (e) => {
+    const c = e.target.closest && e.target.closest(".picker .rc");
+    if (!c) return;
+    const r = c.getBoundingClientRect();
+    c.style.setProperty("--gx", ((e.clientX - r.left) / r.width) * 100 + "%");
+    c.style.setProperty("--gy", ((e.clientY - r.top) / r.height) * 100 + "%");
+  }, { passive: true });
+
   document.getElementById("change").onclick = showPicker;
   document.getElementById("sos").onclick = call112;
   renderHome();
-  document.getElementById("logout").onclick = () => { delete ui.logged[role.key]; ui.lastDone = null; showPicker(); };
+  document.getElementById("logout").onclick = () => { delete ui.logged[role.key]; Object.assign(ui, { user: "", pass: "", name: "", err: "" }); ui.lastDone = null; showPicker(); };
   document.getElementById("reset").onclick = () => { ui = fresh(); showPicker(); };
   document.getElementById("prev").onclick = () => { stopPlay(); go(cur - 1); };
   // Moving forward goes through the same checks as the page's own buttons.
@@ -2245,7 +2521,7 @@ body { background: #eef3fa; }
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-  const supabaseUrl = 'https://ggfkitgicodphcqomirn.supabase.co/rest/v1/';
+  const supabaseUrl = 'https://ggfkitgicodphcqomirn.supabase.co';
   const supabaseKey = 'sb_publishable_bNSJC6JwZ06KVFWfsRpvPg_o8rqYSs6';
   const supabaseClient = window.supabase.createClient(supabaseUrl, supabaseKey);
-</script></body></html>
+</script> </body></html>
