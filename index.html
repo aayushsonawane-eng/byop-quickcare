@@ -1130,10 +1130,8 @@ body { background: #eef3fa; }
     <div class="crumbs">
       <span class="pillbtn livechip"><i></i>112 linked</span>
       <span class="pillbtn"><span class="avxs" id="roleAv"></span><span id="roleName"></span></span>
-      <button class="pillbtn play" id="play" aria-pressed="false">Auto-play demo</button>
       <button class="pillbtn" id="change">Home</button>
       <button class="pillbtn" id="logout">Log out</button>
-      <button class="pillbtn" id="reset">Restart demo</button>
     </div>
   </header>
 
@@ -1938,12 +1936,7 @@ body { background: #eef3fa; }
       ui.incidents.push(i);
     }
     ui.my = { rep: rep.id, inc: i.id, dup };
-    ui.mine.push(ui.my)supabaseClient.from('incidents').insert([
-  { description: rep.text, type: ui.type }
-]).then(({ error }) => {
-  if (error) console.error('Supabase error:', error);
-  else console.log('Saved to Supabase!');
-});;supabaseClient.from('incidents').insert([
+    ui.mine.push(ui.my);supabaseClient.from('incidents').insert([
   { description: rep.text, type: ui.type }
 ]).then(({ error }) => {
   if (error) console.error('Supabase error:', error);
@@ -2463,7 +2456,6 @@ body { background: #eef3fa; }
   document.getElementById("sos").onclick = call112;
   renderHome();
   document.getElementById("logout").onclick = () => { delete ui.logged[role.key]; Object.assign(ui, { user: "", pass: "", name: "", err: "" }); ui.lastDone = null; showPicker(); };
-  document.getElementById("reset").onclick = () => { ui = fresh(); showPicker(); };
   document.getElementById("prev").onclick = () => { stopPlay(); go(cur - 1); };
   // Moving forward goes through the same checks as the page's own buttons.
   function forward() {
@@ -2482,7 +2474,6 @@ body { background: #eef3fa; }
   });
 
   // ---------- autoplay for the chosen role (fills in example text) ----------
-  const playBtn = document.getElementById("play");
   let timer = null;
   const AUTO = {
     3: () => {
@@ -2506,30 +2497,12 @@ body { background: #eef3fa; }
   function stopPlay() {
     if (!timer) return;
     clearInterval(timer); timer = null;
-    playBtn.setAttribute("aria-pressed", "false"); playBtn.textContent = "Auto-play demo";
   }
   function arrive() { const n = role.pages[cur]; if (AUTO[n]) { AUTO[n](); renderAll(); } }
-  playBtn.onclick = () => {
-    if (timer) return stopPlay();
-    playBtn.setAttribute("aria-pressed", "true"); playBtn.textContent = "Stop demo";
-    go(0); arrive();
-    timer = setInterval(() => {
-      if (cur === role.pages.length - 1) {
-        if (role.pages[cur] === 17 && !getA().closed) { getA().closed = true; return renderAll(); }
-        return finish();
-      }
-      go(cur + 1); arrive();
-    }, 2600);
-  };
 })();
 </script>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>
-  const supabaseUrl = 'https://ggfkitgicodphcqomirn.supabase.co';
-  const supabaseKey = 'sb_publishable_bNSJC6JwZ06KVFWfsRpvPg_o8rqYSs6';
-  const supabaseClient = window.supabase.createClient(supabaseUrl, supabaseKey);
-</script> <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
   const supabaseUrl = 'https://ggfkitgicodphcqomirn.supabase.co';
   const supabaseKey = 'sb_publishable_bNSJC6JwZ06KVFWfsRpvPg_o8rqYSs6';
